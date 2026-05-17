@@ -1,0 +1,17 @@
+Khác nhau giữa POST và PUT
+POST
+Dùng để tạo mới dữ liệu.
+Không có tính idempotent.
+Gửi nhiều lần có thể tạo nhiều bản ghi mới.
+PUT
+Dùng để cập nhật dữ liệu đã tồn tại.
+Có tính idempotent.
+Gửi nhiều lần cùng dữ liệu thì kết quả vẫn như nhau.
+
+Vì sao dùng POST cho cả create và update gây lỗi?
+
+Trong code hiện tại:customers.add(customer);
+
+Nếu client gửi ID không tồn tại, API lại tạo mới customer thay vì báo lỗi.
+
+Điều này làm:dữ liệu bị trùng lặp;update thành create;người dùng bấm nhiều lần dễ sinh nhiều bản ghi
